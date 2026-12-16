@@ -6,7 +6,7 @@ The library addresses the challenge of managing multiple complex configurations 
 
 Users can break down configurations into different profiles, store these profiles in respective directories, and specify the relevant combination of these directories during initialization.
 
-Available for Python and Go.
+Available for Python, Go and Rust.
 
 ## Features
 
@@ -24,9 +24,52 @@ Refer to the `py/src/scripts/sample_main.py` for an example of how to use this l
 
 This sample focuses on logging configuration as an example.
 
+### Rust
+
+The crate is in `rs/`.  A configuration is a JSON tree
+(`serde_json`); the functions registered with it are closures.
+
+```rust
+use apconf::{preprocessor, Config};
+use serde_json::json;
+
+let config = Config::builder("/app/config", &["base", "production"])
+    .template_params(json!({"env": "prod"}))
+    .preprocessor(preprocessor(
+        |key| key.ends_with("_desc"),
+        |key| key.trim_end_matches("_desc").to_string(),
+        |value| value.clone(),
+        false,
+    ))
+    .validator(|new, _old, _diff| new.contains_key("my_setting"))
+    .deployer(|_new, _old, diff| {
+        if diff.contains("logging_config") {
+            // put the change into effect
+        }
+        Ok(())
+    })
+    .load()?;
+println!("{}", config.config()["my_setting"]);
+```
+
+`make rs-check` formats, lints and tests the crate.  `make rs-parity
+PYTHON=<interpreter>` reads profile directories with the Rust and the
+Python reader and compares the two trees.
+
+Where the Rust crate differs from the Python package:
+
+- Files are read in the order of their paths.
+- `apply` and `reload` return whether the validators accepted the
+  configuration, with the errors of the deployers that failed.
+- There is no logging deployer: `cc_plugins.apply_log` configures
+  Python's `logging`.
+- Plain scalars are resolved as PyYAML resolves them (`yes` and
+  `off` are booleans, `017` is octal, a float has a dot), with two
+  exceptions: an infinity or a NaN, and a timestamp, stay text.
+
 ### Example Test
 
-Refer to `py/test/*.py` and `go/apconf/*_test.go`
+Refer to `py/test/*.py`, `go/apconf/*_test.go` and `rs/tests/*.rs`
 
 ### Sample Config Snippets
 
