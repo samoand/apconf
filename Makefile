@@ -13,6 +13,7 @@ ifdef PY_ENV_MGR
 include $(PROJECT_PY_DIR)/$(PY_ENV_MGR).mk
 endif
 include $(PROJECT_GO_DIR)/go.mk
+include $(PROJECT_ROOT)/rs/rs.mk
 
 lint: py-lint go-lint
 test: py-test go-test

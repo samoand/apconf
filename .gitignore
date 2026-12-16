@@ -61,3 +61,7 @@ default.etcd
 .poetry-local-install.timestamp
 .poetry-install.timestamp
 .DS_Store
+
+# Rust build output when cargo is run without the make rules
+rs/target/
+rs/Cargo.lock
