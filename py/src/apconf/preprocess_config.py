@@ -48,13 +48,15 @@ def _process_dict(d,
                                   key_filter,
                                   key_transformer,
                                   value_transformer,
-                                  processed_ids)
+                                  processed_ids,
+                                  keep_filt_keys)
                 elif isinstance(new_value, list):
                     _process_list(new_value,
                                   key_filter,
                                   key_transformer,
                                   value_transformer,
-                                  processed_ids)
+                                  processed_ids,
+                                  keep_filt_keys)
 
                 keys_to_add[new_key] = new_value
                 filt_keys.append(key)
