@@ -108,3 +108,8 @@ clean-poetry-timestamp-files:
 py-clean: clean-py-venv clean-poetry-lock clean-poetry-timestamp-files
 
 py-check: py-lint py-test
+
+# The long tests join here; until there are some, the full targets
+# run the plain ones.
+py-full-test: py-test
+py-full-check: py-check

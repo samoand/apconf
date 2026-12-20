@@ -44,6 +44,11 @@ go-test:
 
 go-check: go-install go-dep-install go-lint go-test
 
+# The long tests join here; until there are some, the full targets
+# run the plain ones.
+go-full-test: go-test
+go-full-check: go-check
+
 clean-goroot:
 	rm -rf $(GOROOT)
 
@@ -61,4 +66,4 @@ check-env:
 	@$(GO_ROOT_BIN)/go env GOBIN
 	@$(GO_ROOT_BIN)/go env GOPATH
 
-.PHONY: go-clean clean-gopath clean-goroot go-check go-test go-lint go-install check-env
+.PHONY: go-clean clean-gopath clean-goroot go-check go-full-test go-full-check go-test go-lint go-install check-env
