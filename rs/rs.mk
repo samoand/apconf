@@ -41,3 +41,19 @@ rs-clean:
 
 .PHONY: rs-build rs-test rs-fmt rs-fmt-check rs-lint rs-check rs-parity rs-full-test \
 	rs-full-check rs-clean
+
+# `make help`: this part's targets.
+rs-help:
+	@echo ''
+	@echo 'Rust (rs/)'
+	@echo '  rs-check            fmt-check, lint, test, parity'
+	@echo '  rs-full-check       as rs-check: no long tests yet'
+	@echo '  rs-test             cargo test'
+	@echo '  rs-full-test        as rs-test: no long tests yet'
+	@echo '  rs-lint             clippy, warnings as errors'
+	@echo '  rs-build            cargo build'
+	@echo '  rs-fmt              format at 72 columns'
+	@echo '  rs-parity           the Rust reader against the Python one'
+	@echo '  rs-clean            remove what the part built'
+
+.PHONY: rs-help
