@@ -67,3 +67,17 @@ check-env:
 	@$(GO_ROOT_BIN)/go env GOPATH
 
 .PHONY: go-clean clean-gopath clean-goroot go-check go-full-test go-full-check go-test go-lint go-install check-env
+
+# `make help`: this part's targets.
+go-help:
+	@echo ''
+	@echo 'Go (go/)'
+	@echo '  go-check            lint, test'
+	@echo '  go-full-check       as go-check: no long tests yet'
+	@echo '  go-test             go test'
+	@echo '  go-full-test        as go-test: no long tests yet'
+	@echo '  go-lint             golangci-lint'
+	@echo '  go-install          the Go toolchain'
+	@echo '  go-clean            remove what the part built'
+
+.PHONY: go-help

@@ -113,3 +113,18 @@ py-check: py-lint py-test
 # run the plain ones.
 py-full-test: py-test
 py-full-check: py-check
+
+# `make help`: this part's targets.
+py-help:
+	@echo ''
+	@echo 'Python (py/)'
+	@echo '  py-check            lint, test'
+	@echo '  py-full-check       as py-check: no long tests yet'
+	@echo '  py-test             the tests'
+	@echo '  py-full-test        as py-test: no long tests yet'
+	@echo '  py-lint             pylint'
+	@echo '  py-install          the venv, the dependencies and the'
+	@echo '                      project'
+	@echo '  py-clean            remove what the part built'
+
+.PHONY: py-help

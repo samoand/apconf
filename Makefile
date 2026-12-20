@@ -31,5 +31,36 @@ clean: $(PARTS:%=%-clean) artifact-clean
 
 .PHONY: lint test check full-test full-check list-parts
 
+
+
+# `make help`: the targets in daily use.
+.DEFAULT_GOAL := help
+
+help: help-head $(PARTS:%=%-help)
+
+help-head:
+	@echo 'make help: the targets in daily use.  make list-targets lists'
+	@echo 'them all.'
+	@echo ''
+	@echo 'Parts here: $(strip $(PARTS))'
+	@echo 'A part is a language directory with its make file; deleting'
+	@echo 'the directory drops the part.'
+	@echo ''
+	@echo 'A command picks the parts, all or one (check, py-check), and'
+	@echo 'the length, quick or full (check, full-check); full adds the'
+	@echo 'long tests.'
+	@echo ''
+	@echo 'Every part at once'
+	@echo '  check               the fast gates of every part: lint,'
+	@echo '                      types, tests'
+	@echo '  full-check          check, and the long tests; make all is'
+	@echo '                      full-check'
+	@echo '  test                the tests of every part; full-test adds'
+	@echo '                      the long ones'
+	@echo '  lint                the linters of every part'
+	@echo '  clean               what every part built, and artifacts/'
+
+.PHONY: help help-head
+
 list-parts:
 	@echo $(PARTS)
