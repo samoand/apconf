@@ -19,11 +19,16 @@ rs-fmt-check:
 rs-lint:
 	cd $(PROJECT_RS_DIR) && $(CARGO) clippy --all-targets -- -D warnings
 
-rs-check: rs-fmt-check rs-lint rs-test
+rs-check: rs-fmt-check rs-lint rs-test rs-parity
+
+# The long tests join here; until there are some, the full targets
+# run the plain ones.
+rs-full-test: rs-test
+rs-full-check: rs-check
 
 # The Rust reader against the Python one.  PYTHON is an interpreter
 # with apconf's dependencies; DIRS are profile directories.
-PYTHON ?= python
+PYTHON ?= $(PY_VENV_BIN)/python
 PARITY_PARAMS ?= {"project_root": "/proj", "proc_id": 7}
 DIRS ?= $(wildcard $(PROJECT_ROOT)/test_config/*)
 rs-parity:
@@ -34,4 +39,5 @@ rs-parity:
 rs-clean:
 	rm -rf $(RS_TARGET_DIR)
 
-.PHONY: rs-build rs-test rs-fmt rs-fmt-check rs-lint rs-check rs-parity rs-clean
+.PHONY: rs-build rs-test rs-fmt rs-fmt-check rs-lint rs-check rs-parity rs-full-test \
+	rs-full-check rs-clean
