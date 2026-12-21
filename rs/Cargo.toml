@@ -1,0 +1,18 @@
+[package]
+name = "apconf"
+version = "0.1.0"
+edition = "2021"
+description = "Application configuration from YAML profiles"
+
+[dependencies]
+# The config tree: a JSON value, keys in the order the files give.
+serde_json = { version = "1", features = ["preserve_order"] }
+# Jinja2 templates in the YAML files.
+minijinja = "2"
+# YAML, several documents to a file.
+yaml-rust2 = "0.13"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[workspace]
