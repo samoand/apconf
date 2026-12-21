@@ -1,0 +1,4 @@
+# Projectile, native indexing: generated sources stay in the index,
+# build output stays out.  Re-index after a build with C-c p i.
+-/rs/target
+-/rs/*/target
