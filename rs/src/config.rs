@@ -142,6 +142,23 @@ impl Config {
         &self.config
     }
 
+    /// Add a deployer to a loaded configuration: it runs at each
+    /// later apply, not for the configuration already in effect,
+    /// which its owner reads from [`Config::config`].
+    pub fn add_deployer(
+        &mut self,
+        f: impl Fn(
+                &ConfigMap,
+                &ConfigMap,
+                &ConfigDiff,
+            ) -> Result<(), DeployError>
+            + Send
+            + Sync
+            + 'static,
+    ) {
+        self.deployers.push(Box::new(f));
+    }
+
     /// Read the YAML files again and apply the result.
     pub fn reload(&mut self) -> Result<ApplyOutcome, ApconfError> {
         let mut dirs = Vec::new();

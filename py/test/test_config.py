@@ -116,5 +116,17 @@ class TestConfig(unittest.TestCase):
             self.config.config["crawler_config"]["spec"]["num_workers"],
             30)
 
+    def test_a_deployer_added_after_loading_runs_at_the_next_apply(self):
+        """An added deployer is not run for the config in effect."""
+        seen: list[int] = []
+        self.config.add_deployer(
+            lambda new, _old, _diff: seen.append(
+                new["crawler_config"]["spec"]["num_workers"]))
+        self.assertEqual(seen, [])
+        new_config = copy.deepcopy(self.config.config)
+        new_config["crawler_config"]["spec"]["num_workers"] = 31
+        self.config.apply(new_config)
+        self.assertEqual(seen, [31])
+
 if __name__ == '__main__':
     unittest.main()

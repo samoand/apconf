@@ -52,6 +52,13 @@ let config = Config::builder("/app/config", &["base", "production"])
 println!("{}", config.config()["my_setting"]);
 ```
 
+A deployer can also be added to a loaded configuration,
+`add_deployer` (`Config.add_deployer` in Python): it runs at each
+later apply or reload, not for the configuration already in effect.
+A library that is handed a configuration adds the deployers for the
+settings it applies live this way, so the application need not wire
+them.
+
 `make rs-check` formats, lints and tests the crate.  `make rs-parity
 PYTHON=<interpreter>` reads profile directories with the Rust and the
 Python reader and compares the two trees.

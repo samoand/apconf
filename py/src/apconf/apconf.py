@@ -79,6 +79,14 @@ class Config:
         self.config: ConfigDict = {}
         self._init()
 
+    def add_deployer(self, deployer: Deployer) -> None:
+        """Add a deployer to a loaded config: it runs at each later
+        reload, not for the config already in effect, which its owner
+        reads from ``config``."""
+        if self.config_deployers is None:
+            self.config_deployers = []
+        self.config_deployers.append(deployer)
+
     def _init(self) -> None:
         """Load config from YAML files and apply it."""
         self.reload()

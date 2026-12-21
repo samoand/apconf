@@ -97,6 +97,27 @@ fn a_deployer_gets_the_difference() {
 }
 
 #[test]
+fn a_deployer_added_after_loading_runs_at_the_next_apply() {
+    let seen = Arc::new(AtomicUsize::new(0));
+    let count = seen.clone();
+    let mut config = builder().load().unwrap();
+    config.add_deployer(move |new, _, _| {
+        count.store(
+            new["crawler_config"]["spec"]["num_workers"]
+                .as_u64()
+                .unwrap() as usize,
+            Ordering::SeqCst,
+        );
+        Ok(())
+    });
+    assert_eq!(seen.load(Ordering::SeqCst), 0);
+    let mut changed = config.config().clone();
+    changed["crawler_config"]["spec"]["num_workers"] = json!(31);
+    config.apply(changed).unwrap();
+    assert_eq!(seen.load(Ordering::SeqCst), 31);
+}
+
+#[test]
 fn a_failing_deployer_is_collected_or_stops_the_apply() {
     let failing = || builder().deployer(|_, _, _| Err("no".into()));
     let config = failing().load().unwrap();
