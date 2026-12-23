@@ -6,6 +6,7 @@ GO_ROOT_BIN=$(GOROOT)/bin
 GO_PATH_BIN=$(GO_INSTALL_DIR)/gopath/bin
 GO_MOD_MODE=readonly
 LINTER=$(GO_PATH_BIN)/golangci-lint
+LINTER_VERSION=v1.64.8
 
 $(GO_INSTALL_DIR):
 	@mkdir -p $@
@@ -31,7 +32,7 @@ $(LINTER): $(GO_PATH_BIN)
 	@if [ ! -f "$(LINTER)" ]; then \
 		echo "Installing golangci-lint..." ; \
 		export GOBIN=$(GO_PATH_BIN); \
-		$(GO_ROOT_BIN)/go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest ; \
+		$(GO_ROOT_BIN)/go install github.com/golangci/golangci-lint/cmd/golangci-lint@$(LINTER_VERSION) ; \
 		echo "Installed golangci-lint to $(GO_PATH_BIN)"; \
 		chmod +x $(GO_PATH_BIN)/golangci-lint ; \
 	fi

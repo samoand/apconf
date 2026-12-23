@@ -4,6 +4,14 @@ linters-settings:
   funlen:
     lines: 120
     statements: 80
+  depguard:
+    rules:
+      main:
+        allow:
+          - $gostd
+          - go.uber.org/zap
+          - gopkg.in/natefinch/lumberjack.v2
+          - gopkg.in/yaml.v3
 linters:
   enable:
     - depguard
